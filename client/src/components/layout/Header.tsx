@@ -13,9 +13,8 @@ import {
   Toolbar,
   Typography,
 } from "@mui/material";
-import { AddRounded, LogoutRounded } from "@mui/icons-material";
+import { LogoutRounded } from "@mui/icons-material";
 import { useAuthStore, useHasHydrated } from "@/store/auth.store";
-import { useRoomModalStore } from "@/store/useRoomModalStore";
 import { ROUTES } from "@/lib/routes";
 
 export function Header() {
@@ -23,7 +22,6 @@ export function Header() {
   const router = useRouter();
   const { user, token, logout } = useAuthStore();
   const hasHydrated = useHasHydrated();
-  const openCreate = useRoomModalStore((s) => s.openCreate);
 
   if (pathname === ROUTES.AUTH.LOGIN || pathname === ROUTES.AUTH.REGISTER) {
     return null;
