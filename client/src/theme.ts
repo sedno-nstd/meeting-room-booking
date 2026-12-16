@@ -5,9 +5,9 @@ import { createTheme } from "@mui/material/styles";
 export const theme = createTheme({
   palette: {
     primary: {
-      main: "#4f46e5",
-      dark: "#4338ca",
-      light: "#eef2ff",
+      main: "#475B80",
+      dark: "#384A6B",
+      light: "#EDF1F7",
     },
     secondary: {
       main: "#0ea5e9",
@@ -32,7 +32,8 @@ export const theme = createTheme({
     borderRadius: 12,
   },
   typography: {
-    fontFamily: "inherit",
+    fontFamily:
+      "var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif",
     button: {
       textTransform: "none",
       fontWeight: 600,
@@ -51,16 +52,18 @@ export const theme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
+          borderRadius: 10,
+          transition:
+            "background-color 200ms ease, color 200ms ease, box-shadow 200ms ease",
           variants: [
             {
               props: { variant: "contained", color: "primary" },
               style: {
-                background: "linear-gradient(135deg, #4f46e5 0%, #6366f1 100%)",
-                boxShadow: "0 4px 12px rgba(79, 70, 229, 0.25)",
+                backgroundColor: "#475B80",
+                boxShadow: "0 1px 3px rgba(15, 23, 42, 0.12)",
                 "&:hover": {
-                  background:
-                    "linear-gradient(135deg, #4338ca 0%, #4f46e5 100%)",
-                  boxShadow: "0 6px 16px rgba(79, 70, 229, 0.32)",
+                  backgroundColor: "#384A6B",
+                  boxShadow: "0 2px 5px rgba(15, 23, 42, 0.16)",
                 },
               },
             },
@@ -71,6 +74,11 @@ export const theme = createTheme({
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
+          borderRadius: 10,
+          transition: "background-color 200ms ease, box-shadow 200ms ease",
+          "& .MuiOutlinedInput-notchedOutline": {
+            transition: "border-color 200ms ease, border-width 200ms ease",
+          },
           backgroundColor: "#ffffff",
           "&:hover:not(.Mui-focused):not(.Mui-error) .MuiOutlinedInput-notchedOutline":
             {

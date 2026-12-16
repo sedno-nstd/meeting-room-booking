@@ -5,6 +5,8 @@ import { User } from "@/types/auth.type";
 interface AuthParams {
   user: User | null;
   token: string;
+  _hasHydrated: boolean;
+  setHasHydrated: (state: boolean) => void;
   setAuth: (user: User, token: string) => void;
   updateUser: (user: Partial<AuthParams>) => void;
   logout: () => void;
@@ -15,6 +17,8 @@ export const useAuthStore = create<AuthParams>()(
     (set) => ({
       user: null,
       token: "",
+      _hasHydrated: false,
+      setHasHydrated: (state) => set({ _hasHydrated: state }),
       logout: () => {
         localStorage.removeItem("token");
         set({
@@ -33,6 +37,13 @@ export const useAuthStore = create<AuthParams>()(
         });
       },
     }),
-    { name: "auth-storage" },
+    {
+      name: "auth-storage",
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true);
+      },
+    },
   ),
 );
+
+export const useHasHydrated = () => useAuthStore((s) => s._hasHydrated);
