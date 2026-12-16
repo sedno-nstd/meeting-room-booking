@@ -1,4 +1,3 @@
-"use client";
 import { AuthModal } from "@/components/auth/AuthModal";
 import { ROUTES } from "@/lib/routes";
 

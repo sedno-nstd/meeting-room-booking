@@ -1,3 +1,4 @@
+import { toLocalDateInput } from "@/lib/date";
 import { z } from "zod";
 
 const baseBookingSchema = z.object({
@@ -10,13 +11,15 @@ const baseBookingSchema = z.object({
   endTime: z.iso.time({ message: "Invalid end time" }),
 });
 
-export const createBookingSchema = baseBookingSchema.refine(
-  (data) => data.endTime > data.startTime,
-  {
+export const createBookingSchema = baseBookingSchema
+  .refine((data) => data.date >= toLocalDateInput(new Date()), {
+    message: "Date cannot be in the past",
+    path: ["date"],
+  })
+  .refine((data) => data.endTime > data.startTime, {
     message: "End time must be after start time",
     path: ["endTime"],
-  },
-);
+  });
 
 export const updateBookingSchema = baseBookingSchema
   .partial()
